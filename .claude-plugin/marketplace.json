@@ -1,0 +1,28 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "jaysmith-skills",
+  "description": "Agent skills by Jay Smith (10x Velocity): practical setups for AI agents that do real work.",
+  "owner": {
+    "name": "Jay Smith",
+    "url": "https://github.com/JaySmith502"
+  },
+  "plugins": [
+    {
+      "name": "notion-memory-hub",
+      "source": "./",
+      "strict": false,
+      "description": "Set up Notion as one shared memory for all your AI agents, with an Inbox, Current/History memory pages, a Change Log, and a nightly dreaming pass that keeps newer information on top.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jay Smith",
+        "url": "https://github.com/JaySmith502"
+      },
+      "homepage": "https://github.com/JaySmith502/skills/tree/main/skills/notion-memory-hub",
+      "repository": "https://github.com/JaySmith502/skills",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["notion", "memory", "agents", "mcp", "knowledge-management"],
+      "skills": ["./skills/notion-memory-hub"]
+    }
+  ]
+}

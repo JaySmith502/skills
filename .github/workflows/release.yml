@@ -1,0 +1,39 @@
+name: Build skill zips
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**", ".github/workflows/release.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip each skill
+        run: |
+          mkdir -p dist
+          cd skills
+          for dir in */; do
+            name="${dir%/}"
+            [ -f "$name/SKILL.md" ] || continue
+            zip -r "../dist/$name.zip" "$name" -x '*.DS_Store'
+          done
+          ls -la ../dist
+
+      - name: Publish to the skills-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view skills-latest >/dev/null 2>&1; then
+            gh release create skills-latest \
+              --title "Latest skill downloads" \
+              --notes "One zip per skill, rebuilt on every change to main. Upload a zip in Claude's Skills settings, or unzip it into your agent's skills folder." \
+              --latest
+          fi
+          gh release upload skills-latest dist/*.zip --clobber
