@@ -23,6 +23,23 @@
       "category": "productivity",
       "keywords": ["notion", "memory", "agents", "mcp", "knowledge-management"],
       "skills": ["./skills/notion-memory-hub"]
+    },
+    {
+      "name": "app-tutorial-video",
+      "source": "./",
+      "strict": false,
+      "description": "Make narrated, screen-recorded tutorial videos of a web app with nobody at the keyboard: Claude maps pages and roles from the code, drives the app in Chrome with Playwright, adds AI narration, and delivers MP4s, captions and a library page.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jay Smith",
+        "url": "https://github.com/JaySmith502"
+      },
+      "homepage": "https://github.com/JaySmith502/skills/tree/main/skills/app-tutorial-video",
+      "repository": "https://github.com/JaySmith502/skills",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["tutorial", "video", "playwright", "screen-recording", "tts", "onboarding"],
+      "skills": ["./skills/app-tutorial-video"]
     }
   ]
 }
